@@ -1,0 +1,21 @@
+# 依赖与构建产物
+.venv/
+node_modules/
+fronted/dist/
+__pycache__/
+*.pyc
+.ruff_cache/
+
+# 本地配置与数据库（含密钥，禁止提交）
+.env
+backend/.env
+backend/app.db
+backend/app.db.bak
+*.db
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

@@ -1,0 +1,12 @@
+.venv
+**/node_modules
+**/dist
+**/__pycache__
+**/.ruff_cache
+backend/.env
+backend/app.db
+backend/app.db.bak
+docs
+.git
+.gitignore
+*.md
