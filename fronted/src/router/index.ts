@@ -1,8 +1,11 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import { IS_DEMO } from '@/api/http'
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  // 静态演示版使用 hash 路由（/#/topics），任意静态托管刷新深层页面都不会 404；
+  // 正常前后端分离开发/部署仍用 history 路由。
+  history: IS_DEMO ? createWebHashHistory(import.meta.env.BASE_URL) : createWebHistory(import.meta.env.BASE_URL),
   scrollBehavior: () => ({ top: 0 }),
   routes: [
     {

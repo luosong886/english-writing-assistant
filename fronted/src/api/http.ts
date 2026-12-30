@@ -1,12 +1,16 @@
 import axios, { AxiosError } from 'axios'
 import type { InternalAxiosRequestConfig } from 'axios'
+import { demoRequest } from './demo'
 
 export const TOKEN_KEY = 'ew_token'
 export const USER_KEY = 'ew_user'
+/** 静态演示模式：构建时设置 VITE_DEMO_MODE=true，接口请求走浏览器本地模拟数据 */
+export const IS_DEMO = import.meta.env.VITE_DEMO_MODE === 'true'
 
 const http = axios.create({
   baseURL: '/api',
   timeout: 15000,
+  ...(IS_DEMO ? { adapter: demoRequest } : {}),
 })
 
 http.interceptors.request.use((config: InternalAxiosRequestConfig) => {

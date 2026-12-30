@@ -19,3 +19,6 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
+
+# Qoder Sites 本地描述符（含站点绑定，不提交）
+*.qoder.site

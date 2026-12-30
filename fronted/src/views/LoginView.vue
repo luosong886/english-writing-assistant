@@ -3,7 +3,7 @@ import { reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import type { FormInstance, FormRules } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
-import { getErrorMessage } from '@/api/http'
+import { getErrorMessage, IS_DEMO } from '@/api/http'
 
 const router = useRouter()
 const route = useRoute()
@@ -60,6 +60,15 @@ async function submit() {
         <span class="section-label">Welcome back</span>
         <h2 class="auth-title">登录</h2>
         <p class="auth-sub">使用你的账号继续写作与批改。</p>
+
+        <el-alert
+          v-if="IS_DEMO"
+          title="当前为静态演示版：任意用户名和密码均可登录（用户名填 admin 可体验管理员端），数据仅保存在本机浏览器中。"
+          type="info"
+          :closable="false"
+          show-icon
+          class="auth-alert"
+        />
 
         <el-alert
           v-if="errorMsg"

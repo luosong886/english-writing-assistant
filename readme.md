@@ -17,3 +17,7 @@ MVP功能边界：
 1、登录功能
 2、英语选题和作文编辑
 3、数据看板
+## 在线演示（静态演示版）
+
+- 链接：https://english-writing-assistant-23zg1dfzi2j.qoder.zone
+- 说明：纯前端静态演示版（数据在浏览器本地模拟，不调用 DeepSeek）；任意用户名密码登录，用户名填 `admin` 可体验管理员端。构建时设置 `VITE_DEMO_MODE=true` 启用，正常部署不受影响（见 `docs/部署说明.md`）。
